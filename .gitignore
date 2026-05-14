@@ -5,3 +5,7 @@ __pycache__/
 .venv/
 results/
 notebooks/.ipynb_checkpoints/
+
+# fetch_pdf.py runtime artifacts (PDFs are copyrighted; browser profile is local-only)
+artifacts/source_pdfs/
+.chrome_pdf_session/

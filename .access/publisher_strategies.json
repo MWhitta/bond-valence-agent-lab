@@ -1,0 +1,161 @@
+{
+  "_doc": "Maps publisher key (DOI prefix or domain) to the access strategy fetch_pdf.py should use when --via is not explicitly specified. Edit this file as you discover new publishers' auth requirements. Strategies: 'direct' = no proxy (works for open access OR when on LBNL IP / VPN'd in to LBNL); 'berkeley' = via UCB libproxy with CalNet auth.",
+  "_lookup_order": "DOI prefix is preferred when the URL is a doi.org link; otherwise the URL hostname.",
+  "_override": "CLI flag --via {direct|berkeley} bypasses this lookup.",
+  "default_strategy": "direct",
+  "publishers": {
+    "10.1107": {
+      "strategy": "berkeley",
+      "publisher": "International Union of Crystallography (IUCr)",
+      "reason": "LBNL has no IUCr subscription as of 2026; UCB does. Covers Acta Cryst A/B/C/D/E/F, IUCrJ, J. Appl. Cryst., J. Synchrotron Rad.",
+      "usage": {
+        "berkeley": {
+          "success_count": 10,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0028"
+        }
+      }
+    },
+    "10.1021": {
+      "strategy": "direct",
+      "publisher": "American Chemical Society (ACS)",
+      "reason": "LBNL has institutional access; works direct from LBNL IP / VPN. Includes JACS, Chem. Rev., Inorg. Chem., Cryst. Growth Des., etc.",
+      "usage": {
+        "direct": {
+          "success_count": 2,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0003"
+        }
+      }
+    },
+    "10.1038": {
+      "strategy": "direct",
+      "publisher": "Nature Portfolio (Springer Nature)",
+      "reason": "LBNL has Nature group access; works direct from LBNL IP / VPN.",
+      "usage": {
+        "direct": {
+          "success_count": 1,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0019"
+        }
+      }
+    },
+    "10.1103": {
+      "strategy": "direct",
+      "publisher": "American Physical Society (APS)",
+      "reason": "LBNL has APS access; works direct from LBNL IP / VPN. Includes PR, PRL, PRA-E, RMP.",
+      "usage": {
+        "direct": {
+          "success_count": 2,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0016"
+        }
+      }
+    },
+    "10.1016": {
+      "strategy": "direct",
+      "publisher": "Elsevier (ScienceDirect)",
+      "reason": "LBNL has wide ScienceDirect coverage; works direct from LBNL IP / VPN."
+    },
+    "10.1002": {
+      "strategy": "direct",
+      "publisher": "Wiley",
+      "reason": "LBNL has wide Wiley coverage; works direct from LBNL IP / VPN."
+    },
+    "10.1007": {
+      "strategy": "direct",
+      "publisher": "Springer",
+      "reason": "LBNL has Springer access; works direct from LBNL IP / VPN.",
+      "usage": {
+        "direct": {
+          "success_count": 1,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0013"
+        }
+      }
+    },
+    "arxiv.org": {
+      "strategy": "direct",
+      "publisher": "arXiv",
+      "reason": "Open access; no auth needed."
+    },
+    "escholarship.org": {
+      "strategy": "direct",
+      "publisher": "UC eScholarship",
+      "reason": "Open access UC repository; no auth needed."
+    },
+    "materialsproject.org": {
+      "strategy": "direct",
+      "publisher": "Materials Project",
+      "reason": "Database; web access free, programmatic access via mp_api with API key."
+    },
+    "journals.iucr.org": {
+      "strategy": "berkeley",
+      "publisher": "International Union of Crystallography (IUCr) - direct journal URL",
+      "reason": "Same publisher as 10.1107 DOIs; routes through UCB libproxy with CalNet.",
+      "usage": {
+        "berkeley": {
+          "success_count": 1,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0027"
+        }
+      }
+    },
+    "www.iucr.org": {
+      "strategy": "berkeley",
+      "publisher": "International Union of Crystallography (IUCr) - main site",
+      "reason": "Same publisher as 10.1107 DOIs; routes through UCB libproxy with CalNet."
+    },
+    "www.nature.com": {
+      "strategy": "direct",
+      "publisher": "Nature Portfolio - direct journal URL",
+      "reason": "Same as 10.1038 DOIs."
+    },
+    "10.1039": {
+      "strategy": "direct",
+      "publisher": "Royal Society of Chemistry (RSC)",
+      "reason": "LBNL has RSC access; works direct from LBNL IP / VPN."
+    },
+    "10.1143": {
+      "strategy": "direct",
+      "publisher": "Physical Society of Japan / PTPS",
+      "reason": "Yukawa 1935 era - public domain. Try direct first; if paywalled, try arxiv/historical sources.",
+      "usage": {
+        "direct": {
+          "success_count": 1,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0010"
+        }
+      }
+    },
+    "10.1017": {
+      "strategy": "direct",
+      "publisher": "Cambridge University Press",
+      "reason": "LBNL has Cambridge access; works direct from LBNL IP / VPN.",
+      "usage": {
+        "direct": {
+          "success_count": 1,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0012"
+        }
+      }
+    },
+    "global.oup.com": {
+      "strategy": "direct",
+      "publisher": "Oxford University Press (book / book-chapter URL)",
+      "reason": "Books often paywalled; check LBL Library or Berkeley print catalog.",
+      "usage": {
+        "direct": {
+          "success_count": 1,
+          "last_success": "2026-05-11",
+          "last_evi_id": "evi-0004"
+        }
+      }
+    },
+    "github.com": {
+      "strategy": "direct",
+      "publisher": "GitHub - software/repository sources",
+      "reason": "Open access; clone instead of PDF download in most cases."
+    }
+  }
+}
